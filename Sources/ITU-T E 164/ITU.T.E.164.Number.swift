@@ -19,9 +19,10 @@ extension ITU.T.E.`164` {
             country: ITU.T.E.`164`.Country.Code,
             nationalSignificantNumber: some StringProtocol
         ) throws(ITU.T.E.`164`.Number.Error) {
+            let bytes = Array(nationalSignificantNumber.utf8)
             var digits: [UInt8] = []
-            for scalar in nationalSignificantNumber.unicodeScalars {
-                guard let digit = Self.digit(scalar) else { throw .character(scalar) }
+            for (index, byte) in bytes.enumerated() {
+                guard let digit = Self.digit(byte) else { throw .character(Self.scalar(bytes[index...])) }
                 digits.append(digit)
             }
             try self.init(country: country, national: digits)
@@ -40,25 +41,34 @@ extension ITU.T.E.`164` {
                 as: UTF8.self
             )
         }
-
-        /// The international form: `+`, the country code and the national significant number,
-        /// with no separators, for example `+31201234567`.
-        public var description: String {
-            "+" + self.country.description + self.nationalSignificantNumber
-        }
-
-        /// The number of digits, country code included: at most 15.
-        public var digits: Int {
-            self.country.digits + self.nationalSignificantNumber.utf8.count
-        }
     }
 }
 
 extension ITU.T.E.`164`.Number {
-    static func digit(_ scalar: Unicode.Scalar) -> UInt8? {
-        guard scalar.isASCII else { return nil }
-        let byte = UInt8(scalar.value)
+    /// The international form: `+`, the country code and the national significant number,
+    /// with no separators, for example `+31201234567`.
+    public var description: String {
+        "+" + self.country.description + self.nationalSignificantNumber
+    }
+
+    /// The number of digits, country code included: at most 15.
+    public var digits: Int {
+        self.country.digits + self.nationalSignificantNumber.utf8.count
+    }
+}
+
+extension ITU.T.E.`164`.Number {
+    /// The value of an ASCII digit, or nil for any other byte.
+    static func digit(_ byte: UInt8) -> UInt8? {
         guard byte >= UInt8(ascii: "0"), byte <= UInt8(ascii: "9") else { return nil }
         return byte - UInt8(ascii: "0")
+    }
+
+    /// The scalar whose UTF-8 encoding starts `bytes`, which a string's UTF-8 view gave.
+    static func scalar(_ bytes: ArraySlice<UInt8>) -> Unicode.Scalar {
+        var iterator = bytes.makeIterator()
+        var decoder = UTF8()
+        guard case .scalarValue(let scalar) = decoder.decode(&iterator) else { return "\u{FFFD}" }
+        return scalar
     }
 }

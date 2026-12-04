@@ -6,23 +6,23 @@ extension ITU.T.E.`164`.Number {
     /// national callers, and is left out. The digits start with the country code, with or
     /// without the `+`.
     public init(_ text: some StringProtocol) throws(ITU.T.E.`164`.Number.Error) {
-        let scalars = Array(text.unicodeScalars)
+        let bytes = Array(text.utf8)
         var digits: [UInt8] = []
         var plus = false
         var index = 0
-        while index < scalars.count {
-            let scalar = scalars[index]
-            if let digit = Self.digit(scalar) {
+        while index < bytes.count {
+            let byte = bytes[index]
+            if let digit = Self.digit(byte) {
                 digits.append(digit)
-            } else if scalar == "+" {
+            } else if byte == UInt8(ascii: "+") {
                 guard !plus, digits.isEmpty else { throw .plusSign }
                 plus = true
-            } else if scalar == "(", !digits.isEmpty, index + 2 < scalars.count,
-                scalars[index + 1] == "0", scalars[index + 2] == ")"
+            } else if byte == UInt8(ascii: "("), !digits.isEmpty, index + 2 < bytes.count,
+                bytes[index + 1] == UInt8(ascii: "0"), bytes[index + 2] == UInt8(ascii: ")")
             {
                 index += 2
-            } else if !Self.separators.contains(scalar) {
-                throw .character(scalar)
+            } else if !Self.separators.contains(byte) {
+                throw .character(Self.scalar(bytes[index...]))
             }
             index += 1
         }
@@ -32,5 +32,7 @@ extension ITU.T.E.`164`.Number {
         try self.init(country: country, national: Array(digits.dropFirst(country.digits)))
     }
 
-    private static let separators: Set<Unicode.Scalar> = [" ", ".", "-", "(", ")"]
+    private static let separators: Set<UInt8> = [
+        UInt8(ascii: " "), UInt8(ascii: "."), UInt8(ascii: "-"), UInt8(ascii: "("), UInt8(ascii: ")"),
+    ]
 }

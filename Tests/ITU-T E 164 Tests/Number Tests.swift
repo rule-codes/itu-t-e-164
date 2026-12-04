@@ -80,6 +80,18 @@ import Testing
         }
     }
 
+    @Test func `a character outside ASCII is refused whole`() {
+        #expect(throws: ITU.T.E.`164`.Number.Error.character("\u{FF13}")) {
+            try ITU.T.E.`164`.Number("+\u{FF13}1 20 123 4567")
+        }
+        #expect(throws: ITU.T.E.`164`.Number.Error.character("\u{1F4DE}")) {
+            try ITU.T.E.`164`.Number("+31 20 123 4567 \u{1F4DE}")
+        }
+        #expect(throws: ITU.T.E.`164`.Number.Error.character("\u{E9}")) {
+            try ITU.T.E.`164`.Number(country: ITU.T.E.`164`.Country.Code(31)!, nationalSignificantNumber: "20\u{E9}")
+        }
+    }
+
     @Test func `other malformed text is refused`() {
         #expect(throws: ITU.T.E.`164`.Number.Error.empty) { try ITU.T.E.`164`.Number("") }
         #expect(throws: ITU.T.E.`164`.Number.Error.empty) { try ITU.T.E.`164`.Number("+ ( ) -") }

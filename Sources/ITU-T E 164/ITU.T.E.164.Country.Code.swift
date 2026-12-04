@@ -13,17 +13,19 @@ extension ITU.T.E.`164`.Country {
             guard Self.values.contains(value) else { return nil }
             self.value = value
         }
-
-        /// The number of digits of the country code: 1, 2 or 3.
-        public var digits: Int {
-            self.value < 10 ? 1 : self.value < 100 ? 2 : 3
-        }
-
-        /// The country code in decimal, without a `+`, for example `31`.
-        public var description: String { String(self.value) }
-
-        public static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
     }
+}
+
+extension ITU.T.E.`164`.Country.Code {
+    /// The number of digits of the country code: 1, 2 or 3.
+    public var digits: Int {
+        self.value < 10 ? 1 : self.value < 100 ? 2 : 3
+    }
+
+    /// The country code in decimal, without a `+`, for example `31`.
+    public var description: String { String(self.value) }
+
+    public static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
 }
 
 extension ITU.T.E.`164`.Country.Code {
