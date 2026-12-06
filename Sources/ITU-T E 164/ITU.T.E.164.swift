@@ -1,4 +1,4 @@
-public import ITU
+public import ITU_T
 
 /// ITU-T E.164: the international public telecommunication numbering plan.
 ///

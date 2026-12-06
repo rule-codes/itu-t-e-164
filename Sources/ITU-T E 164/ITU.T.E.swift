@@ -1,4 +1,4 @@
-public import ITU
+public import ITU_T
 
 extension ITU.T {
     /// ITU-T E-series Recommendations: overall network operation, telephone service, service
