@@ -1,14 +1,7 @@
 extension ITU.T.E.`164`.Country {
-    /// A country code that E.164 has assigned: one, two or three digits.
-    ///
-    /// Besides geographic areas, E.164 assigns country codes to global services and networks,
-    /// such as 800 for International Freephone and 882 for international networks. Those are
-    /// country codes too.
-    public struct Code: Sendable, Hashable, Comparable, CustomStringConvertible {
-        /// The country code as a number, for example 31.
+    @frozen public struct Code: Sendable, Hashable, Comparable, CustomStringConvertible {
         public let value: UInt16
 
-        /// The assigned country code `value`, or nil when E.164 has not assigned it.
         public init?(_ value: UInt16) {
             guard Self.values.contains(value) else { return nil }
             self.value = value
@@ -17,28 +10,22 @@ extension ITU.T.E.`164`.Country {
 }
 
 extension ITU.T.E.`164`.Country.Code {
-    /// The number of digits of the country code: 1, 2 or 3.
     public var digits: Int {
         self.value < 10 ? 1 : self.value < 100 ? 2 : 3
     }
 
-    /// The country code in decimal, without a `+`, for example `31`.
     public var description: String { String(self.value) }
 
     public static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
 }
 
 extension ITU.T.E.`164`.Country.Code {
-    /// Every assigned country code, in ascending order.
     public static let assigned: [Self] = values.sorted().map { Self(unchecked: $0) }
 
     private init(unchecked value: UInt16) {
         self.value = value
     }
 
-    /// The assigned country code that starts `digits`, whose elements are 0 to 9.
-    ///
-    /// Country codes are prefix-free, so at most one matches. No country code starts with 0.
     static func prefix(of digits: [UInt8]) -> Self? {
         guard let first = digits.first, first != 0 else { return nil }
         var value: UInt16 = 0
@@ -51,11 +38,6 @@ extension ITU.T.E.`164`.Country.Code {
 }
 
 extension ITU.T.E.`164`.Country.Code {
-    /// The country codes of the List of ITU-T Recommendation E.164 assigned country codes,
-    /// Annex to ITU Operational Bulletin No. 1114 (15 December 2016). Shared codes of global
-    /// services, networks and trials are in it. Codes the list marks spare or reserved, such as
-    /// 379, are not, with one exception: 970, which the list reserves for the Palestinian
-    /// Authority, is in, because numbers starting +970 are in use.
     static let values: Set<UInt16> = [
         1,
         20, 27,
@@ -87,10 +69,6 @@ extension ITU.T.E.`164`.Country.Code {
         880, 881, 882, 883, 886, 888,
         90, 91, 92, 93, 94, 95, 98,
         960, 961, 962, 963, 964, 965, 966, 967, 968,
-        // WHY: ITU's list gives 970 as "Reserved", note l: "Reserved for the Palestinian
-        // Authority" (Annex to ITU Operational Bulletin No. 1114). Palestinian operators use it
-        // and +970 numbers are dialled internationally, so refusing it would refuse real numbers.
-        // Accepted by maintainer decision in rule-codes/itu-t-e-164#1.
         970,
         971, 972, 973, 974, 975, 976, 977, 979,
         991, 992, 993, 994, 995, 996, 998,

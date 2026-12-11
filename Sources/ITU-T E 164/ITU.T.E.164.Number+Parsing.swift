@@ -1,10 +1,4 @@
 extension ITU.T.E.`164`.Number {
-    /// Reads a written international number, such as `+31 (0)20 123 4567`.
-    ///
-    /// The text holds digits, at most one `+` before the first digit, and the separators space,
-    /// `.`, `-`, `(` and `)`. A `(0)` after the first digit is a trunk prefix written for
-    /// national callers, and is left out. The digits start with the country code, with or
-    /// without the `+`.
     public init(_ text: some StringProtocol) throws(ITU.T.E.`164`.Number.Error) {
         let bytes = Array(text.utf8)
         var digits: [UInt8] = []
