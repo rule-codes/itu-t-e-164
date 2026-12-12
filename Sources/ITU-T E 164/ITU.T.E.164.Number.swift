@@ -8,27 +8,28 @@ extension ITU.T.E.`164` {
             country: ITU.T.E.`164`.Country.Code,
             nationalSignificantNumber: some StringProtocol
         ) throws(ITU.T.E.`164`.Number.Error) {
-            let bytes = Array(nationalSignificantNumber.utf8)
+            let utf8 = nationalSignificantNumber.utf8
             var digits: [UInt8] = []
-            for (index, byte) in bytes.enumerated() {
-                guard let digit = Self.digit(byte) else { throw .character(Self.scalar(bytes[index...])) }
-                digits.append(digit)
+            digits.reserveCapacity(ITU.T.E.`164`.maximumDigits + 1)
+            var index = utf8.startIndex
+            while index != utf8.endIndex {
+                let byte = utf8[index]
+                guard Self.digit(byte) != nil else { throw .character(Self.scalar(utf8[index...])) }
+                digits.append(byte)
+                utf8.formIndex(after: &index)
             }
-            try self.init(country: country, national: digits)
+            try self.init(country: country, national: digits[...])
         }
 
         init(
             country: ITU.T.E.`164`.Country.Code,
-            national digits: [UInt8]
+            national digits: ArraySlice<UInt8>
         ) throws(ITU.T.E.`164`.Number.Error) {
             guard !digits.isEmpty else { throw .nationalSignificantNumber }
             let count = country.digits + digits.count
             guard count <= ITU.T.E.`164`.maximumDigits else { throw .length(count) }
             self.country = country
-            self.nationalSignificantNumber = String(
-                decoding: digits.map { $0 + UInt8(ascii: "0") },
-                as: UTF8.self
-            )
+            self.nationalSignificantNumber = String(decoding: digits, as: UTF8.self)
         }
     }
 }
@@ -49,7 +50,7 @@ extension ITU.T.E.`164`.Number {
         return byte - UInt8(ascii: "0")
     }
 
-    static func scalar(_ bytes: ArraySlice<UInt8>) -> Unicode.Scalar {
+    static func scalar(_ bytes: some Swift.Sequence<UInt8>) -> Unicode.Scalar {
         var iterator = bytes.makeIterator()
         var decoder = UTF8()
         guard case .scalarValue(let scalar) = decoder.decode(&iterator) else { return "\u{FFFD}" }

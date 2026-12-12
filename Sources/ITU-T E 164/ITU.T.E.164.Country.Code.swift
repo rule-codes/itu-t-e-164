@@ -27,10 +27,10 @@ extension ITU.T.E.`164`.Country.Code {
     }
 
     static func prefix(of digits: [UInt8]) -> Self? {
-        guard let first = digits.first, first != 0 else { return nil }
+        guard let first = digits.first, first != UInt8(ascii: "0") else { return nil }
         var value: UInt16 = 0
         for digit in digits.prefix(3) {
-            value = value * 10 + UInt16(digit)
+            value = value * 10 + UInt16(digit - UInt8(ascii: "0"))
             if let code = Self(value) { return code }
         }
         return nil
