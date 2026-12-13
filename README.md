@@ -6,7 +6,7 @@ Class: standard.
 
 ## Products
 
-- `ITU-T E 164` (library)
+- `ITU T E 164` (library)
 
 ## Platforms
 
