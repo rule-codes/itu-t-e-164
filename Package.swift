@@ -20,7 +20,7 @@ let package = Package(
     targets: [
         .target(
             name: "ITU-T E 164",
-            dependencies: [.product(name: "ITU-T", package: "itu-t")]
+            dependencies: [.product(name: "ITU T", package: "itu-t")]
         ),
         .testTarget(
             name: "ITU-T E 164 Tests",
