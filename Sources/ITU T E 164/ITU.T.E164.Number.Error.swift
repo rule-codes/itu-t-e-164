@@ -1,4 +1,4 @@
-extension ITU.T.E.`164`.Number {
+extension ITU.T.E164.Number {
     @frozen public enum Error: Swift::Error, Sendable, Equatable {
         case empty
         case character(Unicode.Scalar)

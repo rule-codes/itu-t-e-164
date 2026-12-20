@@ -1,8 +1,8 @@
-extension ITU.T.E.`164`.Number {
-    public init(_ text: some StringProtocol) throws(ITU.T.E.`164`.Number.Error) {
+extension ITU.T.E164.Number {
+    public init(_ text: some StringProtocol) throws(ITU.T.E164.Number.Error) {
         let utf8 = text.utf8
         var digits: [UInt8] = []
-        digits.reserveCapacity(ITU.T.E.`164`.maximumDigits + 1)
+        digits.reserveCapacity(ITU.T.E164.maximumDigits + 1)
         var plus = false
         var index = utf8.startIndex
         while index != utf8.endIndex {
@@ -24,8 +24,8 @@ extension ITU.T.E.`164`.Number {
             utf8.formIndex(after: &index)
         }
         guard !digits.isEmpty else { throw .empty }
-        guard digits.count <= ITU.T.E.`164`.maximumDigits else { throw .length(digits.count) }
-        guard let country = ITU.T.E.`164`.Country.Code.prefix(of: digits) else { throw .countryCode }
+        guard digits.count <= ITU.T.E164.maximumDigits else { throw .length(digits.count) }
+        guard let country = ITU.T.E164.Country.Code.prefix(of: digits) else { throw .countryCode }
         try self.init(country: country, national: digits.dropFirst(country.digits))
     }
 
