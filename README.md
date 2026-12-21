@@ -4,6 +4,13 @@ Use this package when you need an international telephone number as a value: an 
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/itu-t-e-164", branch: "main")`
+- `.product(name: "ITU T E 164", package: "itu-t-e-164")`
+
 ## Products
 
 - `ITU T E 164` (library)
@@ -20,9 +27,8 @@ Class: standard.
 
 ### ITU_T_E_164
 
-- `ITU.T.E` (enum)
-- `ITU.T.E.164` (enum)
-- `ITU.T.E.164.Country` (enum)
-- `ITU.T.E.164.Country.Code` (struct)
-- `ITU.T.E.164.Number` (struct)
-- `ITU.T.E.164.Number.Error` (enum)
+- `ITU.T.E164` (enum)
+- `ITU.T.E164.Country` (enum)
+- `ITU.T.E164.Country.Code` (struct)
+- `ITU.T.E164.Number` (struct)
+- `ITU.T.E164.Number.Error` (enum)
