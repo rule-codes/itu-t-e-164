@@ -18,7 +18,7 @@ extension ITU.T.E164 {
                 digits.append(byte)
                 utf8.formIndex(after: &index)
             }
-            try self.init(country: country, national: digits[...])
+            try self.init(country: country, national: ArraySlice(digits))
         }
 
         init(
