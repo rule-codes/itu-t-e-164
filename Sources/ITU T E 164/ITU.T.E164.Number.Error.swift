@@ -1,5 +1,5 @@
 extension ITU.T.E164.Number {
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
         case empty
         case character(Unicode.Scalar)
         case plusSign
@@ -8,3 +8,5 @@ extension ITU.T.E164.Number {
         case length(Int)
     }
 }
+
+extension ITU.T.E164.Number.Error: Swift.Hashable {}

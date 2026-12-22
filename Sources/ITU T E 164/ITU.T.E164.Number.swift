@@ -1,5 +1,5 @@
 extension ITU.T.E164 {
-    @frozen public struct Number: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Number: Hashable, CustomStringConvertible {
         public let country: ITU.T.E164.Country.Code
 
         public let nationalSignificantNumber: String

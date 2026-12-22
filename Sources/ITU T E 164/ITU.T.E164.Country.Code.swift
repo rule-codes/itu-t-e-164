@@ -1,5 +1,5 @@
 extension ITU.T.E164.Country {
-    @frozen public struct Code: Sendable, Hashable, Comparable, CustomStringConvertible {
+    @frozen public struct Code: Hashable, Comparable, CustomStringConvertible {
         public let value: UInt16
 
         public init?(_ value: UInt16) {
