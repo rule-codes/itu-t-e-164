@@ -1,9 +1,5 @@
-public import ITU_T
+public import ITU_T_E
 
 extension ITU.T {
-    @frozen public enum E164 {}
-}
-
-extension ITU.T.E164 {
-    public static let maximumDigits = 15
+    public typealias E164 = E.`164`
 }

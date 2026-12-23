@@ -1,16 +1,16 @@
-extension ITU.T.E164 {
+extension ITU.T.E.`164` {
     @frozen public struct Number: Hashable, CustomStringConvertible {
-        public let country: ITU.T.E164.Country.Code
+        public let country: ITU.T.E.`164`.Country.Code
 
         public let nationalSignificantNumber: String
 
         public init(
-            country: ITU.T.E164.Country.Code,
+            country: ITU.T.E.`164`.Country.Code,
             nationalSignificantNumber: some StringProtocol
-        ) throws(ITU.T.E164.Number.Error) {
+        ) throws(ITU.T.E.`164`.Number.Error) {
             let utf8 = nationalSignificantNumber.utf8
             var digits: [UInt8] = []
-            digits.reserveCapacity(ITU.T.E164.maximumDigits + 1)
+            digits.reserveCapacity(ITU.T.E.`164`.maximumDigits + 1)
             var index = utf8.startIndex
             while index != utf8.endIndex {
                 let byte = utf8[index]
@@ -22,19 +22,19 @@ extension ITU.T.E164 {
         }
 
         init(
-            country: ITU.T.E164.Country.Code,
+            country: ITU.T.E.`164`.Country.Code,
             national digits: ArraySlice<UInt8>
-        ) throws(ITU.T.E164.Number.Error) {
+        ) throws(ITU.T.E.`164`.Number.Error) {
             guard !digits.isEmpty else { throw .nationalSignificantNumber }
             let count = country.digits + digits.count
-            guard count <= ITU.T.E164.maximumDigits else { throw .length(count) }
+            guard count <= ITU.T.E.`164`.maximumDigits else { throw .length(count) }
             self.country = country
             self.nationalSignificantNumber = String(decoding: digits, as: UTF8.self)
         }
     }
 }
 
-extension ITU.T.E164.Number {
+extension ITU.T.E.`164`.Number {
     public var description: String {
         "+" + self.country.description + self.nationalSignificantNumber
     }
@@ -44,7 +44,7 @@ extension ITU.T.E164.Number {
     }
 }
 
-extension ITU.T.E164.Number {
+extension ITU.T.E.`164`.Number {
     static func digit(_ byte: UInt8) -> UInt8? {
         guard byte >= UInt8(ascii: "0"), byte <= UInt8(ascii: "9") else { return nil }
         return byte - UInt8(ascii: "0")

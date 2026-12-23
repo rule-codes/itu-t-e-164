@@ -27,8 +27,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### ITU_T_E_164
 
-- `ITU.T.E164` (enum)
-- `ITU.T.E164.Country` (enum)
-- `ITU.T.E164.Country.Code` (struct)
-- `ITU.T.E164.Number` (struct)
-- `ITU.T.E164.Number.Error` (enum)
+- `ITU.T.E.164` (enum)
+- `ITU.T.E.164.Country` (enum)
+- `ITU.T.E.164.Country.Code` (struct)
+- `ITU.T.E.164.Number` (struct)
+- `ITU.T.E.164.Number.Error` (enum)

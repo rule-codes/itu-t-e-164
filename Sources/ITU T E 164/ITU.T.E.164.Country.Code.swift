@@ -1,4 +1,4 @@
-extension ITU.T.E164.Country {
+extension ITU.T.E.`164`.Country {
     @frozen public struct Code: Hashable, Comparable, CustomStringConvertible {
         public let value: UInt16
 
@@ -9,7 +9,7 @@ extension ITU.T.E164.Country {
     }
 }
 
-extension ITU.T.E164.Country.Code {
+extension ITU.T.E.`164`.Country.Code {
     public var digits: Int {
         self.value < 10 ? 1 : self.value < 100 ? 2 : 3
     }
@@ -19,7 +19,7 @@ extension ITU.T.E164.Country.Code {
     public static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
 }
 
-extension ITU.T.E164.Country.Code {
+extension ITU.T.E.`164`.Country.Code {
     public static let assigned: [Self] = values.sorted().map { Self(unchecked: $0) }
 
     private init(unchecked value: UInt16) {
@@ -37,7 +37,7 @@ extension ITU.T.E164.Country.Code {
     }
 }
 
-extension ITU.T.E164.Country.Code {
+extension ITU.T.E.`164`.Country.Code {
     static let values: Set<UInt16> = [
         1,
         20, 27,

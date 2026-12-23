@@ -1,4 +1,4 @@
-extension ITU.T.E164.Number {
+extension ITU.T.E.`164`.Number {
     @frozen public enum Error: Swift::Error, Equatable {
         case empty
         case character(Unicode.Scalar)
@@ -9,4 +9,4 @@ extension ITU.T.E164.Number {
     }
 }
 
-extension ITU.T.E164.Number.Error: Swift.Hashable {}
+extension ITU.T.E.`164`.Number.Error: Swift.Hashable {}

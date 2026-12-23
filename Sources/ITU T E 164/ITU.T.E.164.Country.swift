@@ -1,3 +1,3 @@
-extension ITU.T.E164 {
+extension ITU.T.E.`164` {
     @frozen public enum Country {}
 }
