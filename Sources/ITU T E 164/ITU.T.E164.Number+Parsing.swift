@@ -18,7 +18,7 @@ extension ITU.T.E164.Number {
                 utf8[zero] == UInt8(ascii: "0"), utf8[close] == UInt8(ascii: ")")
             {
                 index = close
-            } else if !Self.isSeparator(byte) {
+            } else if !" .-()".utf8.contains(byte) {
                 throw .character(Self.scalar(utf8[index...]))
             }
             utf8.formIndex(after: &index)
@@ -27,12 +27,5 @@ extension ITU.T.E164.Number {
         guard digits.count <= ITU.T.E164.maximumDigits else { throw .length(digits.count) }
         guard let country = ITU.T.E164.Country.Code.prefix(of: digits) else { throw .countryCode }
         try self.init(country: country, national: digits.dropFirst(country.digits))
-    }
-
-    private static func isSeparator(_ byte: UInt8) -> Bool {
-        switch byte {
-        case UInt8(ascii: " "), UInt8(ascii: "."), UInt8(ascii: "-"), UInt8(ascii: "("), UInt8(ascii: ")"): true
-        default: false
-        }
     }
 }
