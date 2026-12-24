@@ -32,4 +32,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ITU.T.E.164.Country.Code` (struct)
 - `ITU.T.E.164.Number` (struct)
 - `ITU.T.E.164.Number.Error` (enum)
-- `ITU.T.E164` (typealias)
