@@ -8,15 +8,11 @@ extension ITU.T.E.`164` {
             country: ITU.T.E.`164`.Country.Code,
             nationalSignificantNumber: some StringProtocol
         ) throws(ITU.T.E.`164`.Number.Error) {
-            let utf8 = nationalSignificantNumber.utf8
             var digits: [UInt8] = []
-            digits.reserveCapacity(ITU.T.E.`164`.maximumDigits + 1)
-            var index = utf8.startIndex
-            while index != utf8.endIndex {
-                let byte = utf8[index]
-                guard Self.digit(byte) != nil else { throw .character(Self.scalar(utf8[index...])) }
-                digits.append(byte)
-                utf8.formIndex(after: &index)
+            digits.reserveCapacity(ITU.T.E.`164`.maximumDigits)
+            for scalar in Self.scalars(of: nationalSignificantNumber) {
+                guard let digit = Self.digit(scalar) else { throw .character(scalar) }
+                digits.append(digit)
             }
             try self.init(country: country, national: ArraySlice(digits))
         }
@@ -45,15 +41,12 @@ extension ITU.T.E.`164`.Number {
 }
 
 extension ITU.T.E.`164`.Number {
-    static func digit(_ byte: UInt8) -> UInt8? {
-        guard byte >= UInt8(ascii: "0"), byte <= UInt8(ascii: "9") else { return nil }
-        return byte - UInt8(ascii: "0")
+    static func scalars(of text: some StringProtocol) -> some Swift.Sequence<Unicode.Scalar> {
+        text.unicodeScalars
     }
 
-    static func scalar(_ bytes: some Swift.Sequence<UInt8>) -> Unicode.Scalar {
-        var iterator = bytes.makeIterator()
-        var decoder = UTF8()
-        guard case .scalarValue(let scalar) = decoder.decode(&iterator) else { return "\u{FFFD}" }
-        return scalar
+    static func digit(_ scalar: Unicode.Scalar) -> UInt8? {
+        guard scalar >= "0", scalar <= "9" else { return nil }
+        return UInt8(exactly: scalar.value)
     }
 }

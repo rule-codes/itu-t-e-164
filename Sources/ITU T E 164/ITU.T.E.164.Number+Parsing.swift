@@ -1,27 +1,24 @@
 extension ITU.T.E.`164`.Number {
     public init(_ text: some StringProtocol) throws(ITU.T.E.`164`.Number.Error) {
-        let utf8 = text.utf8
         var digits: [UInt8] = []
-        digits.reserveCapacity(ITU.T.E.`164`.maximumDigits + 1)
+        digits.reserveCapacity(ITU.T.E.`164`.maximumDigits)
         var plus = false
-        var index = utf8.startIndex
-        while index != utf8.endIndex {
-            let byte = utf8[index]
-            if Self.digit(byte) != nil {
-                digits.append(byte)
-            } else if byte == UInt8(ascii: "+") {
+        var scalars = Self.scalars(of: text).makeIterator()
+        while let scalar = scalars.next() {
+            if let digit = Self.digit(scalar) {
+                digits.append(digit)
+            } else if scalar == "+" {
                 guard !plus, digits.isEmpty else { throw .plusSign }
                 plus = true
-            } else if byte == UInt8(ascii: "("), !digits.isEmpty,
-                let zero = utf8.index(index, offsetBy: 1, limitedBy: utf8.endIndex), zero != utf8.endIndex,
-                let close = utf8.index(zero, offsetBy: 1, limitedBy: utf8.endIndex), close != utf8.endIndex,
-                utf8[zero] == UInt8(ascii: "0"), utf8[close] == UInt8(ascii: ")")
-            {
-                index = close
-            } else if !" .-()".utf8.contains(byte) {
-                throw .character(Self.scalar(utf8[index...]))
+            } else if scalar == "(", !digits.isEmpty {
+                var ahead = scalars
+                if ahead.next() == "0", ahead.next() == ")" { scalars = ahead }
+            } else {
+                switch scalar {
+                case " ", ".", "-", "(", ")": break
+                default: throw .character(scalar)
+                }
             }
-            utf8.formIndex(after: &index)
         }
         guard !digits.isEmpty else { throw .empty }
         guard digits.count <= ITU.T.E.`164`.maximumDigits else { throw .length(digits.count) }

@@ -110,4 +110,39 @@ import Testing
             #expect(try ITU.T.E.`164`.Number(number.description) == number)
         }
     }
+
+    @Test func `a number is made from its country code and national significant number`() throws {
+        let dutch = try #require(ITU.T.E.`164`.Country.Code(31))
+        let number = try ITU.T.E.`164`.Number(country: dutch, nationalSignificantNumber: "201234567")
+        #expect(number.description == "+31201234567")
+        #expect(try number == ITU.T.E.`164`.Number("+31 20 123 4567"))
+        #expect(throws: ITU.T.E.`164`.Number.Error.nationalSignificantNumber) {
+            try ITU.T.E.`164`.Number(country: dutch, nationalSignificantNumber: "")
+        }
+    }
+
+    @Test func `the first three digits decide the country code, from 000 to 999`() throws {
+        for first in 0...9 {
+            for second in 0...9 {
+                for third in 0...9 {
+                    let prefixes = [first, first * 10 + second, first * 100 + second * 10 + third]
+                    let expected = first == 0 ? nil : prefixes.lazy.compactMap { ITU.T.E.`164`.Country.Code(UInt16($0)) }.first
+                    let text = "+\(first)\(second)\(third)5550123"
+                    if let expected {
+                        #expect(try ITU.T.E.`164`.Number(text).country == expected)
+                    } else {
+                        #expect(throws: ITU.T.E.`164`.Number.Error.countryCode) { try ITU.T.E.`164`.Number(text) }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func `only a whole (0) after a digit is a trunk prefix`() throws {
+        #expect(try ITU.T.E.`164`.Number("+31 (0").description == "+310")
+        #expect(try ITU.T.E.`164`.Number("+31 (01) 5").description == "+31015")
+        #expect(try ITU.T.E.`164`.Number("+1 (4)").description == "+14")
+        #expect(throws: ITU.T.E.`164`.Number.Error.countryCode) { try ITU.T.E.`164`.Number("(0) 31 20 123 4567") }
+        #expect(throws: ITU.T.E.`164`.Number.Error.nationalSignificantNumber) { try ITU.T.E.`164`.Number("+31 (") }
+    }
 }

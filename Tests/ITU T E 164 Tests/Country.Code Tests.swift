@@ -32,4 +32,12 @@ import Testing
         #expect(assigned == assigned.sorted())
         #expect(assigned.first?.value == 1)
     }
+
+    @Test func `country codes are ordered by their value`() throws {
+        let american = try #require(ITU.T.E.`164`.Country.Code(1))
+        let dutch = try #require(ITU.T.E.`164`.Country.Code(31))
+        #expect(american < dutch)
+        #expect(!(dutch < american))
+        #expect(!(dutch < dutch))
+    }
 }

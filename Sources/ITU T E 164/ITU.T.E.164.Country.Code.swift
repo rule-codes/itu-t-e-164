@@ -30,7 +30,7 @@ extension ITU.T.E.`164`.Country.Code {
         guard let first = digits.first, first != UInt8(ascii: "0") else { return nil }
         var value: UInt16 = 0
         for digit in digits.prefix(3) {
-            value = value * 10 + UInt16(digit - UInt8(ascii: "0"))
+            value = value &* 10 &+ UInt16(digit &- UInt8(ascii: "0"))
             if let code = Self(value) { return code }
         }
         return nil
