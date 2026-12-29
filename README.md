@@ -1,10 +1,12 @@
 # itu-t-e-164
 
+An independent implementation of ITU T E 164. Not affiliated with, endorsed by or certified by the ITU.
+
 Use this package when you need an international telephone number as a value: an E.164 country code and a national significant number, at most 15 digits in all.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
